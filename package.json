@@ -1,0 +1,36 @@
+{
+  "name": "tiktok-maze-game",
+  "version": "1.0.0",
+  "description": "Juego de laberinto 2D con gifting interactivo de TikTok LIVE (Phaser + Socket.IO + tiktok-live-connector)",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js"
+  },
+  "nodemonConfig": {
+    "watch": ["server"],
+    "ext": "js,json"
+  },
+  "keywords": [
+    "tiktok",
+    "tiktok-live",
+    "phaser",
+    "socket.io",
+    "obs",
+    "gifting",
+    "game"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "phaser": "^3.80.1",
+    "socket.io": "^4.7.5",
+    "tiktok-live-connector": "^1.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

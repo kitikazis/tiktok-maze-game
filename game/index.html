@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TikTok Maze — Gifting Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Contenedor del canvas de Phaser -->
+    <div id="game-container"></div>
+
+    <!-- ================= HUD (overlay para OBS) ================= -->
+    <div id="hud">
+      <!-- Barra superior: LIVE (izq) · VIDA+SCORE (centro) · Largo (der) -->
+      <div class="topbar">
+        <div id="status-pill" class="live-pill">
+          <span class="dot"></span><span id="status-text">Sin conexión</span>
+        </div>
+
+        <div class="hud-center">
+          <div id="lives" class="hearts"></div>
+          <div class="score-block">
+            <span class="score-label">SCORE</span>
+            <span id="score" class="score-val">0</span>
+          </div>
+          <div class="meta">
+            <div class="track"><div class="fill" id="goal-fill"></div></div>
+            <div class="meta-text"><span id="goal-text">0 / 20,000</span></div>
+          </div>
+        </div>
+
+        <div class="hud-len"><span>LARGO</span><b id="length">3</b></div>
+      </div>
+
+      <!-- Columna derecha: ranking, regalos y feed (nunca tapan el tablero) -->
+      <div class="sidebar">
+        <div class="leaderboard">
+          <div class="lb-head"><span class="bar"></span>Top Gifters</div>
+          <div id="lb-list"></div>
+          <div id="lb-empty" class="lb-empty">Aún no hay regalos…</div>
+        </div>
+
+        <div class="gift-panel">
+          <div class="gp-head">Regalos recibidos</div>
+          <div id="gift-counters" class="gift-list"></div>
+        </div>
+
+        <!-- Indicador de controles WASD (se ilumina al pulsar) -->
+        <div class="controls">
+          <div class="ctrl-head">Controles</div>
+          <div class="keys">
+            <div class="krow"><span class="key" data-k="up">W</span></div>
+            <div class="krow">
+              <span class="key" data-k="left">A</span>
+              <span class="key" data-k="down">S</span>
+              <span class="key" data-k="right">D</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="event-feed" class="event-feed"></div>
+      </div>
+    </div>
+
+    <!-- ================= Panel de DEMO (tecla D) ================= -->
+    <div id="demo-panel" class="demo-panel hidden">
+      <div class="demo-title">🧪 Modo Demo — simular regalos <small>(tecla D para ocultar)</small></div>
+      <div id="demo-buttons" class="demo-buttons"></div>
+    </div>
+
+    <div id="demo-hint" class="demo-hint">
+      Mover: <b>Flechas / WASD</b> · Panel demo: <b>G</b> · Reiniciar: <b>ESPACIO</b>
+    </div>
+
+    <!-- Librerías: Socket.IO (servida por el servidor) y Phaser (local/offline) -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/vendor/phaser.min.js"></script>
+
+    <!-- Código del juego (orden importa: net -> hud -> scenes -> main) -->
+    <script src="net.js"></script>
+    <script src="sfx.js"></script>
+    <script src="hud.js"></script>
+    <script src="scenes/BootScene.js"></script>
+    <script src="scenes/MazeScene.js"></script>
+    <script src="scenes/GameScene.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
